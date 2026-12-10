@@ -42,7 +42,25 @@ export const resetOAuth = createAction(RESET_OAUTH);
 //
 // Helpers
 
-function showOAuthWindow(url, payload) {
+function pollOAuth(deferred, payload, queryParams) {
+  setTimeout(() => {
+    requestAction({
+      action: 'pollOAuth',
+      queryParams,
+      ...payload
+    }).then((response) => {
+      if (response.success) {
+        deferred.resolve({});
+      } else {
+        pollOAuth(deferred, payload, queryParams);
+      }
+    }, (xhr) => {
+      deferred.reject(xhr);
+    });
+  }, 5000);
+}
+
+function showOAuthWindow(url, payload, pollPayload) {
   const deferred = $.Deferred();
   const selfWindow = window;
 
@@ -66,6 +84,17 @@ function showOAuthWindow(url, payload) {
     };
 
     return deferred.reject(error).promise();
+  }
+
+  if (pollPayload) {
+    selfWindow.onCompleteOauth = function(query, onComplete) {
+      delete selfWindow.onCompleteOauth;
+      onComplete();
+    };
+
+    pollOAuth(deferred, pollPayload.payload, pollPayload.queryParams);
+
+    return deferred.promise();
   }
 
   selfWindow.onCompleteOauth = function(query, onComplete) {
@@ -137,7 +166,11 @@ export const actionHandlers = handleThunks({
         return executeIntermediateRequest(otherPayload, response).then((intermediateResponse) => {
           startResponse = intermediateResponse;
 
-          return showOAuthWindow(intermediateResponse.oauthUrl, payload);
+          const pollPayload = intermediateResponse.poll ?
+            { payload: otherPayload, queryParams: intermediateResponse } :
+            null;
+
+          return showOAuthWindow(intermediateResponse.oauthUrl, payload, pollPayload);
         });
       })
       .then((queryParams) => {

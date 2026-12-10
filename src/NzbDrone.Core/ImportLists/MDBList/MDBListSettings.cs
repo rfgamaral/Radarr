@@ -12,7 +12,7 @@ namespace NzbDrone.Core.ImportLists.MDBList
             RuleFor(c => c.BaseUrl).ValidRootUrl();
 
             RuleFor(c => c.ListId).Must(id => MDBListHelper.GetListPath(id) != null)
-                                  .WithMessage("Must be an MDBList list URL");
+                                  .WithMessage("Must be an MDBList list URL or https://mdblist.com/watchlist");
 
             RuleFor(c => c.ClientId).NotEmpty();
 

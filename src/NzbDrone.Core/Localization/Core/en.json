@@ -816,7 +816,7 @@
   "ImportListsMDBListSettingsLimit": "Limit",
   "ImportListsMDBListSettingsLimitHelpText": "Maximum number of movies to get (up to 1000)",
   "ImportListsMDBListSettingsList": "List",
-  "ImportListsMDBListSettingsListHelpText": "MDBList list URL. Only the list's movies are imported",
+  "ImportListsMDBListSettingsListHelpText": "MDBList list URL, or https://mdblist.com/watchlist for your watchlist. Only movies are imported",
   "ImportListsRadarrSettingsApiKeyHelpText": "API Key of the {appName} instance to import from (Radarr 3.0 or higher)",
   "ImportListsRadarrSettingsFullUrl": "Full URL",
   "ImportListsRadarrSettingsFullUrlHelpText": "URL, including port, of the {appName} instance to import from (Radarr 3.0 or higher)",
